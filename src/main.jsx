@@ -4,6 +4,9 @@ import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './AuthContext';
 import App from './App';
 import './index.css';
+import { warmUpApi } from './lib/api';
+
+warmUpApi();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

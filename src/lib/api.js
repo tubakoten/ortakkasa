@@ -5,8 +5,11 @@
 // Yayındaki sürümde (Netlify) API adresi yoksa ya da API kapalıysa,
 // uygulama hesaplamaları tarayıcıda yapmaya devam eder; yani API çökse bile uygulama çalışır.
 
+// Render'da yayındaki API'nin adresi (yayın sürümü bunu kullanır)
+const PRODUCTION_API_URL = '';
+
 const env = import.meta.env || {};
-const API_URL = (env.VITE_API_URL || (env.DEV ? 'http://localhost:5080' : '')).replace(/\/$/, '');
+const API_URL = (env.VITE_API_URL || (env.DEV ? 'http://localhost:5080' : PRODUCTION_API_URL)).replace(/\/$/, '');
 const TIMEOUT_MS = 3000;
 
 export const apiEnabled = Boolean(API_URL);
@@ -39,6 +42,15 @@ async function call(path, options = {}) {
   if (res.status === 400) throw new ApiRejectedError(data.error || 'İstek reddedildi');
   if (!res.ok) throw new ApiUnavailableError(data.error || `API hatası (${res.status})`);
   return data;
+}
+
+/**
+ * Render'ın ücretsiz planında API 15 dakika boşta kalınca uyur ve ilk istekte 30-60 sn'de uyanır.
+ * Uygulama açılır açılmaz API'yi uyandırmak için cevabını beklemeden bir istek atarız.
+ */
+export function warmUpApi() {
+  if (!apiEnabled) return;
+  fetch(`${API_URL}/`).catch(() => {});
 }
 
 /** GET /api/rates/{code} → { code, rate, date, fromCache, source } */

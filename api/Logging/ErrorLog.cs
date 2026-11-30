@@ -12,7 +12,16 @@ public class ErrorLog
     public ErrorLog(IWebHostEnvironment env)
     {
         string folder = Path.Combine(env.ContentRootPath, "logs");
-        Directory.CreateDirectory(folder);
+        try
+        {
+            Directory.CreateDirectory(folder);
+        }
+        catch (Exception)
+        {
+            // Sunucuda uygulama klasörüne yazılamıyorsa geçici klasörü kullan
+            folder = Path.Combine(Path.GetTempPath(), "ortakkasa-logs");
+            Directory.CreateDirectory(folder);
+        }
         _path = Path.Combine(folder, "errors.log");
     }
 
