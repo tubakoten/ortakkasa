@@ -1,4 +1,5 @@
 // Para birimleri ve kur çevirisi
+import { apiRate, ApiUnavailableError } from './api.js';
 // Bakiyeler her zaman TL (kuruş) üzerinden hesaplanır. Yabancı para / altın ile girilen
 // harcamalar, girildiği anki kurla TL'ye çevrilip saklanır; böylece kur sonradan
 // değişse bile kimsenin borcu kendiliğinden değişmez.
@@ -58,16 +59,25 @@ export function convertShares(sharesMinor, rate, totalKurus) {
 }
 
 /**
- * Güncel kuru getirir: 1 birim = kaç TL. Kaynak: Frankfurter (merkez bankaları ve resmi kaynaklardan derlenen açık API).
+ * Güncel kuru getirir: 1 birim = kaç TL. Önce OrtakKasa API (C#), o yoksa doğrudan kur servisi. Kaynak: Frankfurter (merkez bankaları ve resmi kaynaklardan derlenen açık API).
  * Gram altın için ons/TL fiyatı 31,1035'e bölünür.
  * Dönüş: { rate, date }
  */
 export async function fetchRateToTRY(code) {
-  if (code === 'TRY') return { rate: 1, date: null };
+  if (code === 'TRY') return { rate: 1, date: null, via: 'fixed' };
+
+  // Önce kendi C# API'mizi dene (kuru önbellekte tutar); ulaşılamazsa kur servisine doğrudan bağlan
+  try {
+    const r = await apiRate(code);
+    return { rate: r.rate, date: r.date, via: 'api' };
+  } catch (err) {
+    if (!(err instanceof ApiUnavailableError)) throw err;
+  }
+
   const base = code === 'GAU' ? 'XAU' : code;
   const res = await fetch(`https://api.frankfurter.dev/v2/rate/${base}/TRY`);
   if (!res.ok) throw new Error(`Kur alınamadı (${res.status})`);
   const data = await res.json();
   const rate = code === 'GAU' ? data.rate / TROY_OUNCE_GRAMS : data.rate;
-  return { rate: Math.round(rate * 10000) / 10000, date: data.date };
+  return { rate: Math.round(rate * 10000) / 10000, date: data.date, via: 'direct' };
 }

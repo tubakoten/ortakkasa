@@ -13,6 +13,7 @@ import { db } from '../firebase';
 import { useAuth } from '../AuthContext';
 import { computeBalances, simplifyDebts, formatTL } from '../lib/balance';
 import { dative } from '../lib/tr';
+import { apiEnabled, apiSettlement } from '../lib/api';
 import Avatars from '../components/Avatars';
 import AddExpenseForm from '../components/AddExpenseForm';
 import ExpenseList from '../components/ExpenseList';
@@ -80,11 +81,34 @@ export default function GroupPage() {
     };
   }, [groupId]);
 
-  const balances = useMemo(
+  // Tarayıcıdaki hesap: her zaman hazır (API kapalıysa ya da cevap gelene kadar bu kullanılır)
+  const localBalances = useMemo(
     () => (group ? computeBalances(group.memberIds, expenses, settlements) : {}),
     [group, expenses, settlements]
   );
-  const transfers = useMemo(() => simplifyDebts(balances), [balances]);
+  const localTransfers = useMemo(() => simplifyDebts(localBalances), [localBalances]);
+
+  // Sunucudaki hesap: C# API (SettlementCalculator) bakiyeleri ve önerilen ödemeleri hesaplar
+  const [serverCalc, setServerCalc] = useState(null);
+  useEffect(() => {
+    if (!apiEnabled || !group) return;
+    let cancelled = false;
+    setServerCalc(null);
+    apiSettlement(group.memberIds, expenses, settlements)
+      .then((r) => {
+        if (!cancelled) setServerCalc({ balances: r.balances, transfers: r.transfers });
+      })
+      .catch(() => {
+        if (!cancelled) setServerCalc(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [group, expenses, settlements]);
+
+  const balances = serverCalc ? serverCalc.balances : localBalances;
+  const transfers = serverCalc ? serverCalc.transfers : localTransfers;
+  const calcSource = !apiEnabled ? null : serverCalc ? 'api' : 'browser';
 
   if (group === undefined) return <p className="muted">Yükleniyor…</p>;
   if (group === null || !group.memberIds.includes(user.uid)) {
@@ -222,6 +246,7 @@ export default function GroupPage() {
             nameOf={nameOf}
             currentUserId={user.uid}
             onSettle={recordSettlement}
+            calcSource={calcSource}
           />
         )}
         {tab === 'settlements' && (

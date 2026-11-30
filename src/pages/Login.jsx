@@ -86,7 +86,7 @@ export default function Login() {
         <p className="lead">
           {invited
             ? 'Bir arkadaşın seni ortak hesabına davet etti. Katılmak için hesap aç ya da giriş yap.'
-            : 'Ev arkadaşlarınla, tatil grubunla ortak harcamaları yaz. Kimin kime ne ödeyeceğini en az ödemeyle hesaplayalım.'}
+            : 'Ev arkadaşlarınla, tatil grubunla ortak harcamaları yaz. Kimin kime ne ödeyeceğini az sayıda ödemeyle hesaplayalım.'}
         </p>
       </div>
 

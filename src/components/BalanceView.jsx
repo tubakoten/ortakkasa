@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { formatTL } from '../lib/balance';
 
-export default function BalanceView({ balances, transfers, nameOf, currentUserId, onSettle }) {
+export default function BalanceView({ balances, transfers, nameOf, currentUserId, onSettle, calcSource }) {
   const [busyKey, setBusyKey] = useState(null);
 
   const rows = Object.entries(balances).sort((a, b) => a[1] - b[1]);
@@ -35,6 +35,11 @@ export default function BalanceView({ balances, transfers, nameOf, currentUserId
     <div>
       <h2 className="section-title">Bakiyeler</h2>
       <p className="section-hint">Herkesin ödediği ile payına düşenin farkı.</p>
+      {calcSource && (
+        <p className={`calc-source ${calcSource}`}>
+          {calcSource === 'api' ? 'Hesaplayan: OrtakKasa API (C#)' : 'Hesaplayan: tarayıcı (API şu an kapalı)'}
+        </p>
+      )}
 
       <ul className="scale">
         {rows.map(([uid, bal]) => {
@@ -75,7 +80,7 @@ export default function BalanceView({ balances, transfers, nameOf, currentUserId
           <p className="section-hint">
             {transfers.length === 1
               ? 'Tek bir ödemeyle herkesin hesabı kapanır.'
-              : `${transfers.length} ödemeyle herkesin hesabı kapanır. Daha az ödemeyle kapatmanın yolu yok.`}
+              : `${transfers.length} ödemeyle herkesin hesabı kapanır.`}
           </p>
           <ul className="ruled">
             {transfers.map((t) => {

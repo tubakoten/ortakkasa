@@ -1,7 +1,7 @@
 # 💸 OrtakKasa — Ortak Gider Bölüşme Uygulaması
 
 COME 373 ders projesi. Ev arkadaşları, tatil grupları ve yurt odaları için ortak harcamaları
-kaydeden, her üyenin net bakiyesini hesaplayan ve borçları **en az sayıda ödemeyle** kapatacak
+kaydeden, her üyenin net bakiyesini hesaplayan ve borçları **az sayıda ödemeyle (en fazla n−1)** kapatacak
 şekilde sadeleştiren web uygulaması.
 
 ## Uygulama Özellikleri (v1)
@@ -17,7 +17,29 @@ kaydeden, her üyenin net bakiyesini hesaplayan ve borçları **en az sayıda ö
 - Grup yöneticisi: herhangi bir harcamayı silme, grubu silme
 
 ## Teknolojiler
-React 19 · Vite · React Router · Firebase Authentication · Cloud Firestore · Frankfurter kur API · Netlify
+React 19 · Vite · React Router · ASP.NET Core 10 (C#) · Firebase Authentication · Cloud Firestore · Frankfurter kur API · Netlify
+
+## OrtakKasa API (ASP.NET Core, C#)
+
+`api/` klasöründe ASP.NET Core ile yazılmış bir Web API var. React uygulaması geliştirme modunda
+(`npm run dev`) bu API'yi kullanır; API kapalıysa ya da yayındaki (Netlify) sürümde hesaplar tarayıcıda yapılır.
+
+| Uç nokta | Ne yapar |
+| --- | --- |
+| `GET /api/rates/{kod}` | 1 birim kaç TL (EUR, USD, GBP, GAU = gram altın); kurlar 1 saat önbellekte tutulur |
+| `POST /api/settlement` | Harcama ve ödemelerden bakiyeleri ve önerilen ödemeleri hesaplar |
+| `POST /api/expenses/validate` | Harcamayı kaydetmeden önce sunucu tarafında doğrular |
+| `GET /api/logs` | Son 20 hata kaydı (`api/logs/errors.log`) |
+
+Sınıflar: `CurrencyConverter`, `SettlementCalculator`, `ErrorLog`, özel exception sınıfları
+(`InvalidExpenseException`, `UnsupportedCurrencyException`, `RateServiceException`).
+
+Çalıştırmak için .NET 10 SDK gerekir (https://dotnet.microsoft.com/download):
+```bash
+cd api
+dotnet run
+```
+API `http://localhost:5080` adresinde açılır. Ardından ikinci bir terminalde `npm run dev`.
 
 ## Kurulum
 

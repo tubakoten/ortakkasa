@@ -11,6 +11,7 @@ import {
   fetchRateToTRY,
 } from '../lib/currency';
 import { shortDate } from '../lib/tr';
+import { apiEnabled, apiValidateExpense, ApiRejectedError } from '../lib/api';
 
 export const CATEGORIES = [
   { id: 'market', label: 'Market', icon: '🛒' },
@@ -73,10 +74,10 @@ export default function AddExpenseForm({ members, currentUserId, onSubmit, onCan
     setRateText('');
     setRateInfo({ status: 'loading', date: null });
     fetchRateToTRY(currency)
-      .then(({ rate, date: rateDate }) => {
+      .then(({ rate, date: rateDate, via }) => {
         if (cancelled) return;
         setRateText(formatRate(rate));
-        setRateInfo({ status: 'ok', date: rateDate });
+        setRateInfo({ status: 'ok', date: rateDate, via });
       })
       .catch(() => {
         if (!cancelled) setRateInfo({ status: 'error', date: null });
@@ -141,6 +142,26 @@ export default function AddExpenseForm({ members, currentUserId, onSubmit, onCan
     }
 
     setBusy(true);
+
+    // Sunucu tarafı doğrulama: C# API kuralları tekrar kontrol eder. API kapalıysa tarayıcıdaki kontroller yeterli sayılır.
+    if (apiEnabled) {
+      try {
+        await apiValidateExpense({
+          description: description.trim(),
+          amount: amountTL,
+          paidBy,
+          memberIds: members.map((m) => m.id),
+          shares,
+        });
+      } catch (err) {
+        if (err instanceof ApiRejectedError) {
+          setError(err.message);
+          setBusy(false);
+          return;
+        }
+      }
+    }
+
     try {
       await onSubmit({
         description: description.trim(),
@@ -205,7 +226,7 @@ export default function AddExpenseForm({ members, currentUserId, onSubmit, onCan
             </label>
             <p className="rate-note">
               {rateInfo.status === 'loading' && 'Güncel kur alınıyor…'}
-              {rateInfo.status === 'ok' && `${rateDay.day} ${rateDay.month} tarihli güncel kur. Farklı bir kurla ödediysen değiştir.`}
+              {rateInfo.status === 'ok' && `${rateDay.day} ${rateDay.month} tarihli güncel kur${rateInfo.via === 'api' ? ' (OrtakKasa API üzerinden)' : ''}. Farklı bir kurla ödediysen değiştir.`}
               {rateInfo.status === 'error' && 'Güncel kur alınamadı. Kuru elle yaz.'}
             </p>
             {amountTL > 0 && (

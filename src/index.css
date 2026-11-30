@@ -301,3 +301,8 @@ input::placeholder { color: #9aa3b8; }
   .m-pupils, .m-paw { transition: none; }
   .m-eyes { animation: none; }
 }
+
+/* ---------- Hesaplamayı kimin yaptığı (API / tarayıcı) ---------- */
+.calc-source { font-size: 0.8rem; font-weight: 600; margin: -8px 0 16px; color: var(--muted); }
+.calc-source.api { color: var(--pen); }
+.calc-source.api::before { content: '● '; }
