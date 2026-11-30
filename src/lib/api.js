@@ -6,7 +6,7 @@
 // uygulama hesaplamaları tarayıcıda yapmaya devam eder; yani API çökse bile uygulama çalışır.
 
 // Render'da yayındaki API'nin adresi (yayın sürümü bunu kullanır)
-const PRODUCTION_API_URL = '';
+const PRODUCTION_API_URL = 'https://ortakkasa-api.onrender.com';
 
 const env = import.meta.env || {};
 const API_URL = (env.VITE_API_URL || (env.DEV ? 'http://localhost:5080' : PRODUCTION_API_URL)).replace(/\/$/, '');
