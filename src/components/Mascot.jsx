@@ -1,3 +1,4 @@
+// 📄 KEDİ — giriş ekranındaki tekir kedi
 // Tekir kedi: giriş ekranında yazılanları gözleriyle takip eder,
 // "şifreyi göster" denince patileriyle gözlerini kapatır.
 //

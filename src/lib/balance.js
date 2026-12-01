@@ -1,3 +1,4 @@
+// 📄 HESAPLAMA (tarayıcı) — bakiye, borç sadeleştirme, eşit bölme, TL biçimi; C# API kapalıyken bu kullanılır
 // OrtakKasa — bakiye hesaplama ve borç sadeleştirme
 // Tüm tutarlar KURUŞ cinsinden tam sayı (integer) olarak tutulur.
 // Böylece 0.1 + 0.2 = 0.30000000000000004 gibi kayan nokta hataları oluşmaz.

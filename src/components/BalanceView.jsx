@@ -1,3 +1,4 @@
+// 📄 KİM KİME BORÇLU SEKMESİ — bakiye terazisi, "Nasıl ödeşilir?", Ödedim/Aldım butonları, "Hesaplayan: …"
 import { useState } from 'react';
 import { formatTL } from '../lib/balance';
 

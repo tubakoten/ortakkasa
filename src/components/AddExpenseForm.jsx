@@ -1,3 +1,4 @@
+// 📄 HARCAMA EKLEME FORMU — açıklama, tutar, para birimi ve kur, kategori, bölüşüm, "Harcamayı kaydet"
 import { useEffect, useState } from 'react';
 import { parseToKurus, splitEqually, formatTL } from '../lib/balance';
 import {

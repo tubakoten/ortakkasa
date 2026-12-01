@@ -1,3 +1,4 @@
+// 📄 HATA LOGU — hataları logs/errors.log dosyasına yazan sınıf
 namespace OrtakKasa.Api.Logging;
 
 /// <summary>

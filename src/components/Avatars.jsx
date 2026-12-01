@@ -1,3 +1,4 @@
+// 📄 BAŞ HARF YUVARLAKLARI — üyelerin renkli baş harf daireleri
 // Üyelerin baş harflerinden küçük renkli yuvarlaklar (defter kalemi renkleri)
 const COLORS = ['#ffe45c', '#c9d4f5', '#f6c9c4', '#cfe8d5', '#f3d9b1', '#e2d4f2'];
 

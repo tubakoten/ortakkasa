@@ -1,3 +1,4 @@
+// 📄 KUR UÇ NOKTASI — GET /api/rates/EUR → 1 Euro kaç TL
 using Microsoft.AspNetCore.Mvc;
 using OrtakKasa.Api.Exceptions;
 using OrtakKasa.Api.Services;

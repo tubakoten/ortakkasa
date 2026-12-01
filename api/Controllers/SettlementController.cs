@@ -1,3 +1,4 @@
+// 📄 BAKİYE UÇ NOKTASI — POST /api/settlement → bakiyeler ve önerilen ödemeler
 using Microsoft.AspNetCore.Mvc;
 using OrtakKasa.Api.Models;
 using OrtakKasa.Api.Services;

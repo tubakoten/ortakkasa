@@ -1,3 +1,4 @@
+// 📄 HARCAMALAR SEKMESİ — harcama listesi (tarih, açıklama, kim ödedi, tutar, sil butonu)
 import { formatTL } from '../lib/balance';
 import { formatMoney } from '../lib/currency';
 import { shortDate } from '../lib/tr';

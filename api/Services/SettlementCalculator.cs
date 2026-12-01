@@ -1,3 +1,4 @@
+// 📄 HESAPLAMA (C#) — bakiye, borç sadeleştirme algoritması, sunucu tarafı doğrulama, "10 milyon TL" sınırı
 using OrtakKasa.Api.Exceptions;
 using OrtakKasa.Api.Models;
 

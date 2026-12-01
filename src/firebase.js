@@ -1,3 +1,4 @@
+// 📄 FIREBASE BAĞLANTISI — veritabanına (Firestore) ve giriş sistemine bağlanır
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';

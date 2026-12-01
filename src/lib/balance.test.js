@@ -1,3 +1,4 @@
+// 📄 TESTLER — hesaplama fonksiyonlarının birim testleri (npm test)
 // Çalıştırmak için: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

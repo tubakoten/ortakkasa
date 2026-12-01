@@ -1,3 +1,4 @@
+// 📄 DOĞRULAMA UÇ NOKTASI — POST /api/expenses/validate → harcama kurallara uyuyor mu (try/catch)
 using Microsoft.AspNetCore.Mvc;
 using OrtakKasa.Api.Exceptions;
 using OrtakKasa.Api.Logging;

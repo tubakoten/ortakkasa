@@ -1,3 +1,4 @@
+// 📄 API BAŞLANGICI — servislerin kaydı, CORS izni, hata yakalayıcı, uç noktalar
 using OrtakKasa.Api.Logging;
 using OrtakKasa.Api.Services;
 

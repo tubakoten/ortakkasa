@@ -1,3 +1,4 @@
+// 📄 ANA ÇERÇEVE — üst bar (OrtakKasa logosu, "Çıkış yap") ve hangi adreste hangi sayfanın açılacağı
 import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import Login from './pages/Login';

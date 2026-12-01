@@ -1,3 +1,4 @@
+// 📄 DAVETE KATILMA EKRANI — davet linki açılınca görünen sayfa, "Gruba katıl" butonu
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Navigate } from 'react-router-dom';
 import { doc, getDoc, updateDoc, arrayUnion } from 'firebase/firestore';

@@ -1,3 +1,4 @@
+// 📄 DÖVİZ ÇEVİRİCİ (C#) — kur çekme, gram altın hesabı, 1 saatlik önbellek
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.Extensions.Caching.Memory;

@@ -1,3 +1,4 @@
+// 📄 GİRİŞ EKRANI — "Kim kime ne kadar borçlu?", Giriş yap / Hesap aç, şifre göz butonu
 import { useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router-dom';
 import { useAuth, authErrorMessage } from '../AuthContext';

@@ -1,3 +1,4 @@
+// 📄 PARA BİRİMLERİ — TL/Euro/Dolar/Sterlin/altın listesi, kur çekme, TL'ye çevirme
 // Para birimleri ve kur çevirisi
 import { apiRate, ApiUnavailableError } from './api.js';
 // Bakiyeler her zaman TL (kuruş) üzerinden hesaplanır. Yabancı para / altın ile girilen

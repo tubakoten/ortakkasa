@@ -1,3 +1,4 @@
+// 📄 VERİ SINIFLARI — Expense, Settlement, Transfer ve istek/cevap sınıfları
 namespace OrtakKasa.Api.Models;
 
 // Tüm tutarlar kuruş cinsinden tam sayı (long): 125,50 TL = 12550.

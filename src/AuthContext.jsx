@@ -1,3 +1,4 @@
+// 📄 GİRİŞ SİSTEMİ — kayıt, giriş, çıkış (Firebase Auth) ve Türkçe giriş hata mesajları
 import { createContext, useContext, useEffect, useState } from 'react';
 import {
   onAuthStateChanged,

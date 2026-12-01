@@ -1,3 +1,4 @@
+// 📄 TÜRKÇE YARDIMCILAR — isimlere ek getirme (Begüm'e, Işıl'a), ay kısaltmaları
 // Türkçe yardımcıları: isimlere doğru ek getirme, tarih kısaltmaları
 
 const FRONT = 'eiöü';

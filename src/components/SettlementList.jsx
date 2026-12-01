@@ -1,3 +1,4 @@
+// 📄 ÖDEMELER SEKMESİ — yapılmış borç ödemelerinin listesi
 import { formatTL } from '../lib/balance';
 import { shortDateFromTs } from '../lib/tr';
 

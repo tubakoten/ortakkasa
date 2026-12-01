@@ -1,3 +1,4 @@
+// 📄 ÖZEL HATA SINIFLARI — InvalidExpenseException, UnsupportedCurrencyException, RateServiceException
 namespace OrtakKasa.Api.Exceptions;
 
 // Uygulamaya özel hata (exception) sınıfları.

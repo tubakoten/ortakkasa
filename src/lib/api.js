@@ -1,3 +1,4 @@
+// 📄 C# API BAĞLANTISI — React uygulamasının backend'e (ASP.NET Core) istek attığı yer
 // OrtakKasa C# API (ASP.NET Core) ile konuşan yardımcılar.
 //
 // Geliştirme modunda (npm run dev) API http://localhost:5080 adresinde aranır;

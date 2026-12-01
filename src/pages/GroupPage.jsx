@@ -1,3 +1,4 @@
+// 📄 GRUP SAYFASI — grup adı, "Davet linkini kopyala", sarı el yazısı not, toplam harcama, "Harcama ekle", sekmeler, "Grubu sil"
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
